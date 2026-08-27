@@ -1,0 +1,24 @@
+spring:
+  config:
+    import: "" # Disable Config Server
+
+eureka:
+  client:
+    enabled: false # Disable Eureka
+
+server:
+  port: 8082
+
+app:
+  processing:
+    ytdlp-path: yt-dlp
+    temp-dir: /tmp/processing
+  storage:
+    bucket-name: ${GCS_BUCKET_NAME}
+    public-read: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
